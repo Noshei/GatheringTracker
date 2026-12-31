@@ -866,8 +866,16 @@ function GT:ProcessData(event)
       if data.id == GT.ItemData.Other.Other[1].id then
          itemCount = GetMoney()
       elseif data.id == GT.ItemData.Other.Other[2].id then
+         local ignoreBags = {
+            [1] = true, --Quiver
+            [2] = true, --Ammo Pouch
+            [4] = true, --Soul Bag
+         }
          for bagIndex = 0, 4 do
-            itemCount = itemCount + C_Container.GetContainerNumFreeSlots(bagIndex)
+            local freeCount, bagFamily = C_Container.GetContainerNumFreeSlots(bagIndex)
+            if not ignoreBags[bagFamily] then
+               itemCount = itemCount + freeCount
+            end
          end
       elseif data.id == GT.ItemData.Other.Other[3].id then
          itemCount = 123456
